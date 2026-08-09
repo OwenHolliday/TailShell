@@ -1,0 +1,57 @@
+{
+  "$schema": "../node_modules/@tauri-apps/cli/config.schema.json",
+  "productName": "TailShell",
+  "version": "0.1.0",
+  "identifier": "com.tauri.dev",
+  "build": {
+    "frontendDist": "../dist/my-app/browser",
+    "devUrl": "http://localhost:4200",
+    "beforeDevCommand": "ng serve",
+    "beforeBuildCommand": "ng build"
+  },
+  "app": {
+    "windows": [
+      {
+        "label": "desktop_0",
+        "title": "Desktop Shell",
+        "url": "/desktop",
+        "resizable": false,
+        "decorations": false,
+        "fullscreen": false,
+        "transparent": true,
+        "maximized": true,
+        "alwaysOnBottom": true,
+        "visible": false
+      },
+      {
+        "label": "taskbar_0",
+        "title": "Taskbar Shell",
+        "url": "/taskbar",
+        "resizable": false,
+        "decorations": false,
+        "fullscreen": false,
+        "transparent": true,
+        "alwaysOnTop": true,
+        "parent": "desktop_0",
+        "visible": false
+      }
+    ],
+    "security": {
+      "csp": null
+    }
+  },
+  "bundle": {
+    "active": true,
+    "targets": "all",
+    "icon": [
+      "icons/32x32.png",
+      "icons/128x128.png",
+      "icons/128x128@2x.png",
+      "icons/icon.icns",
+      "icons/icon.ico"
+    ],
+    "android": {
+      "debugApplicationIdSuffix": ".debug"
+    }
+  }
+}
