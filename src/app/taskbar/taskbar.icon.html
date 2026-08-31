@@ -1,0 +1,11 @@
+@for (icon of taskbarIcons(); track icon.name) 
+{
+    @if (icon.name !== 'desktop.ini') 
+    {
+        <button
+            (click)="onIconClick(icon)"
+            class="h-9 w-9 flex items-center justify-center rounded-lg border-b-2 border-white shadow-md cursor-pointer hover:scale-105 transition-transform">
+                <img [src]="icon.icon64" [alt]="icon.name" class="w-8 h-8 object-contain image-render-pixelated" />
+        </button>
+    }
+}

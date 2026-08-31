@@ -1,0 +1,14 @@
+@for (icon of trueIcons(); track icon.name) 
+{
+    @if (icon.name !== 'desktop.ini') 
+    {
+        <button
+            (dblclick)="onIconDoubleClick(icon)"
+            class="flex flex-col items-center justify-center w-20 h-28 hover:bg-white/10 rounded-lg cursor-pointer transition-all duration-200 group">
+            <div class="w-14 h-14 rounded-md flex items-center justify-center shadow-lg mb-3 group-hover:scale-105 transition-transform">
+                <img [src]="icon.icon64" [alt]="icon.name" class="w-12 h-12 object-contain image-render-pixelated" />
+            </div>
+            <span class="text-xs font-medium text-center drop-shadow-md text-slate-100">{{icon.name}}</span>
+        </button>
+    }
+}
