@@ -1,0 +1,50 @@
+{
+  "default": [
+    { "id": "refresh", "text": "Refresh", "type": "item" },
+    { "type": "separator" },
+    { "id": "settings", "text": "Settings", "type": "item" }
+  ],
+  "btn-primary": [
+    { "id": "edit", "text": "Edit Button", "type": "item" },
+    { "id": "delete", "text": "Delete", "type": "item" }
+  ],
+  "desktop": [
+    { "id": "view", "text": "View", "type": "item" },
+    { "id": "sort", "text": "Sort By", "type": "item" },
+    { "id": "refresh", "text": "Refresh", "type": "item" },
+    { "type": "separator" },
+    { "id": "display", "text": "Display", "type": "item" },
+    { "id": "personalize", "text": "Personalize", "type": "item" },
+    { "type": "separator" },
+    { "id": "terminal", "text": "Open in Terminal", "type": "item" },
+    { "type": "separator" },
+    { "id": "new", "text": "New", "type": "item" }
+  ],
+  "desktop-icon": [
+    { "id": "open", "text": "Open", "type": "item" },
+    { "id": "open_with", "text": "Open With", "type": "item" },
+    { "id": "open_admin", "text": "Run As Administrator", "type": "item" },
+    { "type": "separator" },
+    { "id": "move", "text": "Cut", "type": "item" },
+    { "id": "copy", "text": "Copy", "type": "item" },
+    { "id": "rename", "text": "Rename", "type": "item" }
+  ],
+  "taskbar": [
+    { "id": "task_manager", "text": "Task Manager", "type": "item" },
+    { "type": "separator" },
+    { "id": "taskbar_settings", "text": "Settings", "type": "item" }
+  ],
+  "start": [
+    { "id": "shutdown", "text": "Shutdown", "type": "item" },
+    { "id": "restart", "text": "Restart", "type": "item" },
+    { "id": "suspend", "text": "Suspend", "type": "item" },
+    { "type": "separator" },
+    { "id": "system_settings", "text": "Settings", "type": "item" }
+  ],
+  "taskbar-icon": [
+    { "id": "toggle_favorite", "text": "Favorite", "type": "item" },
+    { "type": "separator" },
+    { "id": "end_task_tree", "text": "End Tasks", "type": "item" },
+    { "id": "close_all", "text": "Close All Windows", "type": "item" }
+  ]
+}
