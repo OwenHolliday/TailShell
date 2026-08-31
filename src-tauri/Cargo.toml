@@ -1,8 +1,8 @@
 [package]
-name = "app"
+name = "TailShell"
 version = "0.1.0"
-description = "A Tauri App"
-authors = ["you"]
+description = "An Angular, Tauri, Tailwind full shell replacement."
+authors = ["Owen Holliday"]
 license = ""
 repository = ""
 edition = "2021"
@@ -23,4 +23,7 @@ serde = { version = "1.0", features = ["derive"] }
 log = "0.4"
 tauri = { version = "2.11.3", features = [] }
 tauri-plugin-log = "2"
+tauri-plugin-opener = "2.5.4"
 windows-sys = { version = "0.61.2", features = ["Win32_UI_WindowsAndMessaging", "Win32_Foundation"] }
+base64-turbo = "0.3.0"
+windows-icons = "0.4.0"

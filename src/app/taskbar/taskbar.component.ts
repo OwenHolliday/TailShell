@@ -1,16 +1,52 @@
-import { Component, OnInit, OnDestroy, signal } from '@angular/core';
+import { Component, OnInit, OnDestroy, signal, inject } from '@angular/core';
 import { CommonModule } from '@angular/common';
+import { FileInfo } from '../shared/files.interface';
+import { invoke } from '@tauri-apps/api/core';
+import { openPath } from '@tauri-apps/plugin-opener';
+import { ContextMenuService } from '../shared/context.service';
+
+@Component({
+    selector: 'app-icon',
+    imports: [CommonModule],
+    standalone: true,
+    templateUrl:'./taskbar.icon.html',
+})
+export class Icon implements OnInit {
+  public taskbarIcons = signal<FileInfo[]>([]);
+  
+  async ngOnInit(): Promise<void> {
+    const icons = await this.getTaskbarIcons()
+    this.taskbarIcons.set(icons);
+    console.log("icons", this.taskbarIcons);
+  }
+
+  async getTaskbarIcons(): Promise<FileInfo[]>
+  {
+      try {
+          return await invoke<FileInfo[]>('active_taskbar_icons')
+      } catch (error)
+      {
+          console.error('Failed to fetch files:', error);
+          return[];
+      }
+  }
+
+  async onIconClick(icon: FileInfo): Promise<void> {
+      await openPath(icon.path);
+      console.log('Executing link for shortcut: ', icon?.path);
+  }
+}
 
 @Component({
   selector: 'app-taskbar',
   standalone: true,
-  imports: [CommonModule],
+  imports: [CommonModule, Icon],
   templateUrl: './taskbar.component.html',
-  styleUrls: ['./taskbar.component.css']
 })
 export class TaskbarComponent implements OnInit, OnDestroy {
   currentTime = signal('');
   currentDate = signal('');
+  contextMenu = inject(ContextMenuService);
 
   private clockIntervalId: ReturnType<typeof setInterval> | null = null;
 

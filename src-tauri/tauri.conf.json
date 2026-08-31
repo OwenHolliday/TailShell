@@ -2,7 +2,7 @@
   "$schema": "../node_modules/@tauri-apps/cli/config.schema.json",
   "productName": "TailShell",
   "version": "0.1.0",
-  "identifier": "com.tauri.dev",
+  "identifier": "com.tauri.release",
   "build": {
     "frontendDist": "../dist/my-app/browser",
     "devUrl": "http://localhost:4200",
@@ -17,9 +17,8 @@
         "url": "/desktop",
         "resizable": false,
         "decorations": false,
-        "fullscreen": false,
+        "fullscreen": true,
         "transparent": true,
-        "maximized": true,
         "alwaysOnBottom": true,
         "visible": false
       },
